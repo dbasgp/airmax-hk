@@ -3,8 +3,11 @@ import { t, type Locale } from '../i18n/index';
 
 interface Props {
   locale: Locale;
+  /** Heading level for feature titles (3 under a section h2, 2 directly under the page h1). */
+  headingLevel?: 2 | 3;
 }
-const { locale } = Astro.props;
+const { locale, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}`;
 
 const features = [
   {
@@ -48,7 +51,7 @@ const features = [
           <Fragment set:html={icon} />
         </svg>
       </div>
-      <h3 class="mb-2 text-sm font-semibold text-slate-900">{t(locale, titleKey)}</h3>
+      <Heading class="mb-2 text-sm font-semibold text-slate-900">{t(locale, titleKey)}</Heading>
       <p class="text-sm leading-relaxed text-slate-500">{t(locale, descKey)}</p>
     </div>
   ))}

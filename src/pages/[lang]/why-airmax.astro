@@ -11,10 +11,10 @@ const locale = lang as Locale;
 
 const pageTitle = locale === 'zh'
   ? '為何選擇 AirMax — 香港冷風機專家'
-  : 'Why AirMax — Hong Kong Air Cooler Specialists';
+  : 'Why AirMax — Efficient Evaporative Cooling for Hong Kong';
 const pageDesc = locale === 'zh'
-  ? '了解 AirMax 冷風機的優勢：節能、淨化空氣、智能控制，適合香港氣候。'
-  : 'Learn why AirMax air coolers are the smart choice for Hong Kong — efficient, quiet, and smart-controlled.';
+  ? '了解 AirMax 冷風機的優勢：降溫最多 10°C、耗電比傳統冷氣低達 80%、低噪音運行及 Tuya WiFi 智能控制，適合香港氣候。'
+  : 'Why AirMax air coolers suit Hong Kong: up to 10°C cooler air, up to 80% less electricity than air con, quiet running and Tuya WiFi control.';
 ---
 
 <Layout
@@ -31,7 +31,7 @@ const pageDesc = locale === 'zh'
       <p class="section-subtitle">{t(locale, 'why.sub')}</p>
     </div>
 
-    <FeatureGrid locale={locale} />
+    <FeatureGrid locale={locale} headingLevel={2} />
 
     <!-- How evaporative cooling works -->
     <div class="mt-16 reveal">

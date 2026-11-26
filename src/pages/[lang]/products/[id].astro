@@ -59,10 +59,14 @@ const breadcrumbSchema = {
   ],
 };
 
-const pageTitle = `${displayName} — AirMax.hk`;
+// Keep titles near 50–60 characters (EN) and descriptive in 繁中.
+const pageTitle = locale === 'zh'
+  ? `${displayName}｜規格及 WhatsApp 查詢 — AirMax.hk`
+  : [`${displayName} — Specs & Enquiry, Hong Kong | AirMax.hk`, `${displayName}, Hong Kong — AirMax.hk`]
+      .find((t) => t.length <= 60) ?? `${displayName} — AirMax.hk`;
 const pageDesc = locale === 'zh'
-  ? `${displayName}${sqftNum ? `，適冷約 ${sqftFormatted} 呎` : ''}${airflow ? `，風量 ${airflow}` : ''}。WhatsApp 查詢即時回覆。`
-  : `${displayName}${sqftNum ? `, cools ~${sqftFormatted} sqft` : ''}${airflow ? `, ${airflow} airflow` : ''}. Enquire on WhatsApp.`;
+  ? `${displayName}${sqftNum ? `，適冷約 ${sqftFormatted} 呎` : ''}${airflow ? `，風量 ${airflow}` : ''}。查看完整規格，WhatsApp 查詢價錢及送貨安排，即時回覆。`
+  : `${displayName}${sqftNum ? `, cools ~${sqftFormatted} sqft` : ''}${airflow ? `, ${airflow} airflow` : ''}. See full specs and enquire on WhatsApp for pricing and delivery in Hong Kong.`;
 ---
 
 <Layout
